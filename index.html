@@ -161,7 +161,7 @@ const NAME=new URLSearchParams(location.search).get("name")||"Azalfa";
 const REASONS=["Your smile makes my whole day brighter.","The way you laugh, I could listen to it forever.","You are kind to everyone, even when no one is watching.","You make ordinary days feel special.","With you, home is a person, not a place.","You believe in me when I forget to.","Your hugs fix everything.","I can’t wait for our whole life together."];
 const STORY=[["The day we met","I did not know yet that my life was about to change."],["Our first long talk","Hours felt like minutes, and I knew you were special."],["The day we said yes","The best decision I have ever made."],["Our engagement","You are my forever, and I am so lucky."]];
 const PRIZE=["Your surprise","One dinner date, at the place YOU choose ♡"];
-const PHOTOS=["photos/Photes1.jpeg","photos/Photes.jpg","photos/photo.jpg"];
+const PHOTOS=["Photes1.jpeg","Photes.jpg","photo.jpg"];
 const LETTER="Dear {name},\n\nToday the whole sky is lit up for you.\nMay this year be softer, brighter and full of everything your heart is quietly wishing for.\n\nThank you for being exactly who you are.\nNever dim that light.\n\nHappy Birthday ♡";
 const WISH_TO={whatsapp:"",email:""};
 /* ===================== */
@@ -171,7 +171,8 @@ $("forName").textContent="For "+NAME;$("toName").textContent="To "+NAME;$("cname
 $("letTitle").textContent="A letter for "+NAME;$("love").textContent="Happy Birthday, "+NAME+" ♡";
 $("tl").innerHTML=STORY.map(s=>"<div><b>"+s[0]+"</b><p>"+s[1]+"</p></div>").join("");
 $("pzT").textContent=PRIZE[0];$("pzX").textContent=PRIZE[1];
-if(PHOTOS.length)$("ph").innerHTML=PHOTOS.map((p,i)=>'<img src="'+p+'" alt="Our moment '+(i+1)+'" loading="lazy" onerror="this.remove()" style="--r:'+(i%2?2:-2)+'deg">').join("");else $("phP").remove();
+function cands(n){const b=n.replace(/\.[^.]+$/,""),o=[];for(const f of ["photos/",""])for(const m of [b,b.toLowerCase()])for(const e of [n.slice(b.length),".jpg",".jpeg",".png",".JPG",".JPEG",".PNG",".webp"])o.push(f+m+e);return[...new Set(o)];}
+if(PHOTOS.length)PHOTOS.forEach((n,k)=>{const im=new Image();im._c=cands(n);im._i=0;im.alt="Our moment "+(k+1);im.style.setProperty("--r",(k%2?2:-2)+"deg");im.onerror=()=>{if(++im._i<im._c.length)im.src=im._c[im._i];else{im.remove();if(!$("ph").children.length&&$("phP"))$("phP").remove();}};im.src=im._c[0];$("ph").appendChild(im);});else $("phP").remove();
 /* ---- cake build ---- */
 const fy=(x,cx,cy,rx,ry)=>cy+ry*Math.sqrt(Math.max(0,1-Math.pow((x-cx)/rx,2)));
 let pr="";for(let i=0;i<=16;i++){const x=40+i*15;pr+='<circle cx="'+x+'" cy="'+(fy(x,160,0,126,14)+292)+'" r="3.4" fill="url(#gd)"/>';}$("pr").innerHTML=pr;
