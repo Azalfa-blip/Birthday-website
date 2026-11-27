@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .snd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--g2);background:rgba(20,8,14,.85);color:var(--g1);font-size:1.1rem}.snd.off{opacity:.45}
 .scene{position:relative;z-index:2;min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 22px 30px}
-body[data-s="lock"] #lockS,body[data-s="gift"] #giftS,body[data-s="cake"] #cakeS,body[data-s="done"] #cakeS{display:flex;animation:up 1s both}
+body[data-s="gift"] #giftS,body[data-s="cake"] #cakeS,body[data-s="done"] #cakeS{display:flex;animation:up 1s both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes pl{50%{opacity:.4}}@keyframes flt{50%{transform:translateY(-12px)}}
 .gt{background:linear-gradient(100deg,#ff8fba,#ffe0ec 40%,#ff9ec4 62%,#fff0f5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap{font:500 .85rem var(--sa);letter-spacing:.5em;text-transform:uppercase;color:var(--g1);padding-left:.5em}
@@ -107,17 +107,11 @@ body[data-s="done"] .rbl{opacity:.95}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body class="lock" data-s="lock">
+<body class="lock" data-s="gift">
 <div id="silk"></div><div id="conf"></div>
 <canvas id="fx"></canvas>
 <button class="snd" id="snd" aria-label="Toggle music">♪</button>
 <main>
-<section class="scene" id="lockS">
-<p class="cap">A surprise for</p><h1 class="script gt" id="lname"></h1>
-<p class="cap">is waiting inside</p>
-<div class="cd" id="lcd"></div>
-<p class="note" id="lnote"></p>
-</section>
 <section class="scene" id="giftS">
 <p class="for gt" id="forName"></p><p class="cap hint">A little gift for you</p>
 <button class="box" id="box" aria-label="Open the gift"><span class="bd"><span class="rb"></span></span><span class="lid"><span class="rb"></span><span class="bow"><i></i><i></i></span></span></button>
@@ -164,18 +158,16 @@ body[data-s="done"] .rbl{opacity:.95}
 <script>
 /* ===== EDIT HERE ===== */
 const NAME=new URLSearchParams(location.search).get("name")||"Azalfa";
-/* Real surprise: set to "2026-12-01T00:00:00". A past date = unlocked preview. */
 const REASONS=["Your smile makes my whole day brighter.","The way you laugh, I could listen to it forever.","You are kind to everyone, even when no one is watching.","You make ordinary days feel special.","With you, home is a person, not a place.","You believe in me when I forget to.","Your hugs fix everything.","I can’t wait for our whole life together."];
 const STORY=[["The day we met","I did not know yet that my life was about to change."],["Our first long talk","Hours felt like minutes, and I knew you were special."],["The day we said yes","The best decision I have ever made."],["Our engagement","You are my forever, and I am so lucky."]];
 const PRIZE=["Your surprise","One dinner date, at the place YOU choose ♡"];
-const PHOTOS=["photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg"];
+const PHOTOS=["photos/Photes1.jpeg","photos/Photes.jpg","photos/photo.jpg"];
 const LETTER="Dear {name},\n\nToday the whole sky is lit up for you.\nMay this year be softer, brighter and full of everything your heart is quietly wishing for.\n\nThank you for being exactly who you are.\nNever dim that light.\n\nHappy Birthday ♡";
 const WISH_TO={whatsapp:"",email:""};
 /* ===================== */
 const $=id=>document.getElementById(id),body=document.body,R=(a,b)=>a+Math.random()*(b-a);
-const TEST=/[?&]test/.test(location.search);
 document.title="A surprise for "+NAME;
-$("lname").textContent=NAME;$("forName").textContent="For "+NAME;$("toName").textContent="To "+NAME;$("cname").textContent=NAME;
+$("forName").textContent="For "+NAME;$("toName").textContent="To "+NAME;$("cname").textContent=NAME;
 $("letTitle").textContent="A letter for "+NAME;$("love").textContent="Happy Birthday, "+NAME+" ♡";
 $("tl").innerHTML=STORY.map(s=>"<div><b>"+s[0]+"</b><p>"+s[1]+"</p></div>").join("");
 $("pzT").textContent=PRIZE[0];$("pzX").textContent=PRIZE[1];
@@ -236,22 +228,6 @@ function noise(dur,f0,f1,vol){if(!ac||muted)return;const b=ac.createBuffer(1,ac.
 function chime(){if(!ac||muted)return;[784,988,1175,1568].forEach((fq,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.frequency.value=fq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.8);});}
 function playTune(){if(!audio())return;let t=ac.currentTime+.25;TUNE.forEach(([n,d])=>{const o=ac.createOscillator(),g=ac.createGain(),len=d*.42;o.type="triangle";o.frequency.value=NT[n];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len*1.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+len*1.6);t+=len;});}
 $("snd").addEventListener("click",()=>{muted=!muted;$("snd").classList.toggle("off",muted);if(master)master.gain.value=muted?0:.22;});
-/* ---- lock ---- */
-const pad2=n=>String(n).padStart(2,"0");let lockIv=null,opened=false;
-function openUp(){if(opened)return;opened=true;clearInterval(lockIv);body.dataset.s="gift";try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}confetti(60,W*.2,H*.9,.9,20);confetti(60,W*.8,H*.9,.9,20);launch(W*.5,"heart");}
-function lockTick(){
-const ms=UNLOCK.getTime()-Date.now();if(ms<=0){openUp();return;}
-let s=Math.floor(ms/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
-$("lcd").innerHTML=(d?"<span><b>"+pad2(d)+"</b><small>days</small></span>":"")+[[h,"hours"],[m,"mins"],[s,"secs"]].map(x=>"<span><b>"+pad2(x[0])+"</b><small>"+x[1]+"</small></span>").join("");
-}
-if(TEST||Date.now()>=UNLOCK.getTime()){opened=true;body.dataset.s="gift";}
-else{
-const MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
-$("lnote").innerHTML="It will open by itself at midnight,<br>on "+UNLOCK.getDate()+" "+MO[UNLOCK.getMonth()]+". Keep this page open ✦";
-lockTick();lockIv=setInterval(lockTick,1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)lockTick();});
-const left=UNLOCK.getTime()-Date.now();if(left<2147483000)setTimeout(openUp,left+30);
-}
 /* ---- gift -> cake -> celebration ---- */
 let timer=null;
 $("box").addEventListener("click",()=>{audio();chime();$("box").classList.add("open");const r=$("box").getBoundingClientRect();confetti(60,r.left+r.width/2,r.top+60,1.1,15);setTimeout(()=>{body.dataset.s="cake";},1300);});
