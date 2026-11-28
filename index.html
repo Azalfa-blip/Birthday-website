@@ -107,11 +107,28 @@ body[data-s="done"] .rbl{opacity:.95}
 @keyframes rs{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--sw),-70vh,0)}100%{transform:translate3d(0,-150vh,0)}}
 @media(max-width:600px){.box{width:180px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+.for{padding:.18em .3em;line-height:1.25}
+.script{padding:.12em .25em}
+.big{padding:.12em .25em}
+h2{padding:.1em .2em .05em}
+.love{padding:.1em .25em}
+.box::before{content:"";position:absolute;left:50%;top:55%;width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(circle,rgba(255,130,180,.35),transparent 65%);z-index:-1;animation:pl 3s ease-in-out infinite;pointer-events:none}
+.hrt{position:absolute;bottom:-30px;color:var(--g2);opacity:0;animation:up2 var(--d) linear var(--dl) infinite;will-change:transform}
+@keyframes up2{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.7}100%{opacity:0;transform:translate3d(var(--x),-112vh,0)}}
+.bcl{position:fixed;bottom:-40px;z-index:1;width:130px;height:300px;pointer-events:none;animation:flt 7s ease-in-out infinite}
+.bcl.l{left:-28px}.bcl.r{right:-28px}
+.bb{position:absolute;width:var(--w);height:calc(var(--w)*1.2);border-radius:50% 50% 48% 48%;left:var(--l);top:var(--t)}
+.bb::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:70px;background:rgba(255,255,255,.4)}
+body[data-s="done"] .bcl{display:none}
+@media(max-width:600px){.bcl{scale:.75;transform-origin:50% 100%}.bcl.r{display:none}}
+@media(max-height:700px){.hint{margin-bottom:24px}.tap{margin-top:18px}}
 </style>
 </head>
 <body class="lock" data-s="gift">
 <div id="silk"></div><div id="conf"></div>
 <canvas id="fx"></canvas>
+<div class="bcl l" aria-hidden="true"><i class="bb p2" style="--w:70px;--l:6px;--t:0"></i><i class="bb p1" style="--w:64px;--l:62px;--t:40px"></i><i class="bb p3" style="--w:68px;--l:0;--t:104px"></i><i class="bb p1" style="--w:62px;--l:56px;--t:140px"></i><i class="bb p2" style="--w:60px;--l:6px;--t:206px"></i></div>
+<div class="bcl r" aria-hidden="true"><i class="bb p1" style="--w:68px;--l:50px;--t:0"></i><i class="bb p3" style="--w:62px;--l:0;--t:44px"></i><i class="bb p2" style="--w:66px;--l:52px;--t:108px"></i><i class="bb p1" style="--w:60px;--l:2px;--t:150px"></i><i class="bb p3" style="--w:58px;--l:56px;--t:212px"></i></div>
 <button class="snd" id="snd" aria-label="Toggle music">♪</button>
 <main>
 <section class="scene" id="giftS">
@@ -191,6 +208,7 @@ $("fls").innerHTML=XS.map((x,i)=>'<g transform="translate('+x+' '+(152-CH(i)-4)+
 const PC=["#ffc2d6","#f48fb1","#f6d776"];
 for(let i=0;i<14;i++){const s=document.createElement("i"),z=R(4,8);s.style.cssText="left:"+R(0,100)+"%;width:"+z+"px;height:"+z*1.6+"px;background:"+PC[i%3]+";--x:"+R(-60,60)+"px;--d:"+R(9,16)+"s;--dl:"+-R(0,14)+"s";$("conf").appendChild(s);}
 for(let i=0;i<26;i++){const s=document.createElement("i");s.className="st";s.style.cssText="left:"+R(0,100)+"%;--y:"+R(0,100)+"%;--d:"+R(2.5,6)+"s;--dl:"+-R(0,6)+"s";$("conf").appendChild(s);}
+for(let i=0;i<9;i++){const h=document.createElement("span");h.className="hrt";h.textContent=i%3?"♡":"✦";h.style.cssText="left:"+R(3,95)+"%;font-size:"+R(.9,1.6)+"rem;--x:"+R(-40,40)+"px;--d:"+R(11,19)+"s;--dl:"+-R(0,16)+"s";$("conf").appendChild(h);}
 for(let i=0;i<6;i++){const b=document.createElement("div");b.className="rbl "+["p1","p2","p3"][i%3];b.style.cssText="left:"+R(4,90)+"%;--s:"+R(52,84)+"px;--d:"+R(12,19)+"s;--dl:"+-R(0,12)+"s;--sw:"+R(-40,40)+"px";document.body.appendChild(b);}
 document.addEventListener("visibilitychange",()=>body.classList.toggle("paused",document.hidden));
 addEventListener("pointerdown",e=>{if(e.target.closest("input"))return;for(let i=0;i<2;i++){const h=document.createElement("i");h.className="hr";h.textContent=["✦","♡"][i];h.style.cssText="left:"+(e.clientX+R(-16,16))+"px;top:"+e.clientY+"px;--dx:"+R(-30,30)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1600);}});
