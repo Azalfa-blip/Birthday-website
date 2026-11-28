@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .snd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--g2);background:rgba(20,8,14,.85);color:var(--g1);font-size:1.1rem}.snd.off{opacity:.45}
 .scene{position:relative;z-index:2;min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 22px 30px}
 body[data-s="gift"] #giftS,body[data-s="cake"] #cakeS,body[data-s="done"] #cakeS{display:flex;animation:up 1s both}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes pl{50%{opacity:.4}}@keyframes flt{50%{transform:translateY(-12px)}}
+@keyframes tin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes pl{50%{opacity:.4}}@keyframes flt{50%{transform:translateY(-12px)}}
 .gt{background:linear-gradient(100deg,#ff8fba,#ffe0ec 40%,#ff9ec4 62%,#fff0f5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap{font:500 .85rem var(--sa);letter-spacing:.5em;text-transform:uppercase;color:var(--g1);padding-left:.5em}
 .script{font:400 clamp(4rem,19vw,8rem)/1.05 var(--sc);padding:.05em .12em}
@@ -45,11 +45,13 @@ body[data-s="gift"] #giftS,body[data-s="cake"] #cakeS,body[data-s="done"] #cakeS
 .bow i:first-child{left:-52px;transform:rotate(-14deg)}.bow i:last-child{left:2px;transform:scaleX(-1) rotate(-14deg)}
 .box.open{animation:none;pointer-events:none}.box.open .lid{transform:translateY(-170px) rotate(-24deg);opacity:0}.box.open .bd{animation:sk .8s .4s both}
 @keyframes sk{to{transform:translateY(40px) scale(.85);opacity:0}}
-#ttl{margin-bottom:6px;visibility:hidden}body[data-s="done"] #ttl{visibility:visible}
+#cakeS{padding-top:200px}
+.cw{position:relative;width:min(300px,78vw);margin:0 auto}
+#ttl{position:absolute;bottom:calc(100% - 45px);left:50%;width:100vw;margin:0 0 0 -50vw;visibility:hidden}#ttl.show{visibility:visible}
 #ttl .cap,#ttl .big{display:block;opacity:0}
-body[data-s="done"] #ttl .cap{animation:up 1s .1s both}body[data-s="done"] #ttl .big{animation:up 1.2s .3s both}
-.big{font:400 clamp(4.2rem,21vw,8.5rem)/1 var(--sc);padding:.04em .14em}
-.cake{width:min(340px,86vw);margin:4px auto 0;cursor:pointer;overflow:visible}
+#ttl.show .cap{animation:tin 1s .1s both}#ttl.show .big{animation:tin 1.2s .3s both}
+.big{font:400 clamp(3.4rem,16vw,6rem)/1.05 var(--sc);padding:.04em .14em}
+.cake{width:100%;margin:4px auto 0;cursor:pointer;overflow:visible}
 .cake{--lean:0deg}
 .fw{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--lean));transition:transform .15s}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk .18s ease-in-out infinite alternate}
@@ -118,7 +120,7 @@ body[data-s="done"] .rbl{opacity:.95}
 <p class="tap">Tap the gift</p>
 </section>
 <section class="scene" id="cakeS">
-<h1 id="ttl"><span class="cap">Happy</span><span class="big gt">Birthday</span><span class="cap" id="toName"></span></h1>
+<div class="cw"><h1 id="ttl"><span class="cap">Happy</span><span class="big gt">Birthday</span><span class="cap" id="toName"></span></h1>
 <svg class="cake" id="cake" viewBox="0 0 320 350" role="button" tabindex="0" aria-label="Blow out the candles">
 <defs>
 <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#e6b84e"/><stop offset="1" stop-color="#a87a22"/></linearGradient>
@@ -138,9 +140,10 @@ body[data-s="done"] .rbl{opacity:.95}
 <path d="M72 206a88 11 0 0 0 176 0v8a88 11 0 0 1-176 0z" fill="url(#gd)"/>
 <g id="dr2"></g>
 <ellipse cx="160" cy="150" rx="88" ry="11" fill="#ffeaf1"/>
-<text id="cname" x="160" y="190" text-anchor="middle" font-family="Great Vibes,cursive" font-size="34" fill="#fff" stroke="#b83b6d" stroke-width="1.2" paint-order="stroke"></text>
+<text id="cname" x="160" y="190" text-anchor="middle" font-family="Great Vibes,cursive" font-size="34" fill="#ffe08a" stroke="#8a1f4a" stroke-width="1.8" paint-order="stroke"></text>
 <g id="cdl"></g><g id="fls"></g>
 </svg>
+</div>
 <p class="wish" id="wish">Make a wish, then tap the candles</p>
 <button class="mic" id="mic">🎤 Or blow into the mic</button>
 <p class="sch">Scroll down</p>
@@ -171,8 +174,9 @@ $("forName").textContent="For "+NAME;$("toName").textContent="To "+NAME;$("cname
 $("letTitle").textContent="A letter for "+NAME;$("love").textContent="Happy Birthday, "+NAME+" ♡";
 $("tl").innerHTML=STORY.map(s=>"<div><b>"+s[0]+"</b><p>"+s[1]+"</p></div>").join("");
 $("pzT").textContent=PRIZE[0];$("pzX").textContent=PRIZE[1];
-function cands(n){const b=n.replace(/\.[^.]+$/,""),o=[];for(const f of ["photos/",""])for(const m of [b,b.toLowerCase()])for(const e of [n.slice(b.length),".jpg",".jpeg",".png",".JPG",".JPEG",".PNG",".webp"])o.push(f+m+e);return[...new Set(o)];}
-if(PHOTOS.length)PHOTOS.forEach((n,k)=>{const im=new Image();im._c=cands(n);im._i=0;im.alt="Our moment "+(k+1);im.style.setProperty("--r",(k%2?2:-2)+"deg");im.onerror=()=>{if(++im._i<im._c.length)im.src=im._c[im._i];else{im.remove();if(!$("ph").children.length&&$("phP"))$("phP").remove();}};im.src=im._c[0];$("ph").appendChild(im);});else $("phP").remove();
+function cands(n){const b=n.replace(/\.[^.]+$/,""),o=[];for(const f of ["photos/","Photos/","","images/","pics/"])for(const x of [b,b.toLowerCase()])for(const e of [n.slice(b.length),".jpg",".jpeg",".png"])o.push(f+x+e);return[...new Set(o)];}
+const DBG=/[?&]debug/.test(location.search);
+if(PHOTOS.length)PHOTOS.forEach((n,k)=>{const im=new Image();im._c=cands(n);im._i=0;im.alt="Our moment "+(k+1);im.style.setProperty("--r",(k%2?2:-2)+"deg");im.onerror=()=>{if(++im._i<im._c.length)im.src=im._c[im._i];else{im.remove();if(DBG){const p=document.createElement("p");p.textContent="Not found: "+n;$("ph").appendChild(p);}else if(!$("ph").children.length&&$("phP"))$("phP").remove();}};im.src=im._c[0];$("ph").appendChild(im);});else $("phP").remove();
 /* ---- cake build ---- */
 const fy=(x,cx,cy,rx,ry)=>cy+ry*Math.sqrt(Math.max(0,1-Math.pow((x-cx)/rx,2)));
 let pr="";for(let i=0;i<=16;i++){const x=40+i*15;pr+='<circle cx="'+x+'" cy="'+(fy(x,160,0,126,14)+292)+'" r="3.4" fill="url(#gd)"/>';}$("pr").innerHTML=pr;
@@ -235,7 +239,7 @@ $("box").addEventListener("click",()=>{audio();chime();$("box").classList.add("o
 function blow(){
 const c=$("cake");if(c.dataset.b)return;c.dataset.b=1;
 audio();noise(.7,1800,300,.5);c.style.setProperty("--lean","38deg");$("wish").textContent="Your wish is on its way ✦";
-setTimeout(()=>{c.classList.add("out");playTune();},280);
+setTimeout(()=>{c.classList.add("out");$("ttl").classList.add("show");$("mic").style.display="none";body.classList.remove("lock");playTune();},280);
 setTimeout(()=>{
 body.dataset.s="done";body.classList.remove("lock");
 confetti(70,W*.25,H*.9,.8,21);confetti(70,W*.75,H*.9,.8,21);launch(W*.5,"heart");
@@ -289,7 +293,7 @@ if(WISH_TO.whatsapp){$("sent").textContent="Almost there: press Send in WhatsApp
 else if(WISH_TO.email){$("sent").textContent="Almost there: press Send in your mail app so your wish reaches me ✦";location.href="mailto:"+WISH_TO.email+"?subject="+encodeURIComponent(NAME+"’s birthday wish")+"&body="+encodeURIComponent(msg);}
 else $("sent").textContent="Your wish has been sent to the stars ✦";
 });
-$("again").addEventListener("click",()=>{clearInterval(timer);const c=$("cake");c.classList.remove("out");delete c.dataset.b;c.style.setProperty("--lean","0deg");$("wish").textContent="Make a wish, then tap the candles";$("mic").style.display="";body.dataset.s="cake";body.classList.add("lock");scrollTo(0,0);});
+$("again").addEventListener("click",()=>{clearInterval(timer);const c=$("cake");c.classList.remove("out");$("ttl").classList.remove("show");delete c.dataset.b;c.style.setProperty("--lean","0deg");$("wish").textContent="Make a wish, then tap the candles";$("mic").style.display="";body.dataset.s="cake";body.classList.add("lock");scrollTo(0,0);});
 </script>
 </body>
 </html>
